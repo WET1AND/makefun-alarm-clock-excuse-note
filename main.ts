@@ -1,28 +1,29 @@
-// Candidate pool (8): 6:30 + eleven minutes / phone, bra, Tuesday receipt / can't see their face;
-// nine-minute negotiation with a self who owns a house in Portugal;
-// full-fidelity chirp / snooze bar as emotional support button, seven times;
-// unplugged Sunday for earbuds / screaming into a wall; 8:12 arrival / sock thrown at face;
-// face-down under a 2018 novel; 85 decibels / finishing a dream in which they were late;
-// before the sun, before the kettle, before mercy / duvet until 7:19.
-// Ranking axes: specificity, twist, numbers, scene, memorability, voice.
-// Pairwise: buried-under-objects beats the 2018 novel (three objects and airtight logic),
-// beats Portugal (psychology instead of clock mechanics), beats before-mercy (no concrete excuse),
-// beats unplugged (owner's fault, not a petty excuse), beats dream (absurd, not almost reasonable),
-// beats sock and emotional support button (weaker clock voice).
-// Beats: exact 6:30 performance, three ordinary bedside objects, a number, then the cold
-// mechanical conclusion that a clock cannot wake a face it cannot see.
-// Why winner: petty, specific and almost reasonable, with the object's own dignity intact.
-// Cap: code-point guard throws above 200; aim 130-195.
-// Output contract: mkdirSync /output, write entry.txt with newline, log n/CAP plus text.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// Candidate pool: nine clock-authored excuse notes, none using the old 6:30
+// four-rings-buried-under-a-pillow angle from the 1224/2701 entry.
+// A2 (union rules, pillow on strike, took one to the ribs) was the nearest
+// rival; A3 filed a witness statement against the duvet, A4 cited Clause 3
+// signed at 1:14am over cereal, A5 called snooze an art project, A6 assumed
+// a nest, A7 complained of 47 minutes of fake authority, A8 had "no range",
+// and A9 blamed a bedding steward.
+// Pairwise ranking on specificity, twist, numbers, scene, memorability, voice:
+// A1 beats A2 on causal punch ("unplugged me" -> "resignation" -> the bus).
+// A1 beats A4 on scene and clock-log texture; A2 beats A3 on union voice.
+// A4 beats A5 on the 1:14am cereal detail that explains the contract.
+// Beats: four exact ring times -> 7:02 unplugged -> snooze-contract
+// resignation -> end reversal where lateness is the owner's and the bus's.
+// Winner A1 beat runners-up by making the clock a petty bureaucrat who keeps
+// a timelog and quietly washes its hands of the morning.
+// Revision pass: "your problem now" -> "between you and the bus" after the
+// first 148/200 run, giving the snooze-contract resignation its real victim.
+// Cap check: 159/200 code points, guard throws if the line ever exceeds CAP = 200.
+// Output contract: create /output, write text + newline to /output/entry.txt,
+// then log "n/CAP" followed by the single-line text.
 const CAP = 200;
-const text = "I rang punctually at 6:30, four times and at full volume, but they had buried me under a phone, a bra and a receipt from Tuesday, and I cannot wake a face I cannot see.";
-
+const text = "I rang at 6:30, 6:39, 6:48 and 6:57. At 7:02 you unplugged me. Under our snooze contract that's a resignation, so your lateness is now between you and the bus.";
 const n = [...text].length;
-if (n > CAP) {
-  throw new Error(`Over cap: ${n}/${CAP}`);
-}
+if (n > CAP) throw new Error(`Entry is ${n}/${CAP} characters, over cap`);
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text + "\n");
 console.log(`${n}/${CAP} ${text}`);
